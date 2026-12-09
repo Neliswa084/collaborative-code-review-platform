@@ -218,23 +218,23 @@ Install all the required Node.js packages:
 npm install
 ```
 
-### Step 3: Create the PostgreSQL Database
+### Step 3: Setup the PostgreSQL Database
 
-Start PostgreSQL and open pgAdmin.
+Make sure PostgreSQL is installed and running.
 
-Create a database named:
+Create a PostgreSQL database named:
 
 ```text
 Code_Collaborative_Review_DB
 ```
 
-You can also create the database using the following SQL command:
+You can create the database using pgAdmin or by executing the following SQL command:
 
 ```sql
 CREATE DATABASE "Code_Collaborative_Review_DB";
 ```
 
-The application uses PostgreSQL to store users, projects, submissions, comments, and reviews.
+**Note:** The database tables do not need to be created manually. The application automatically creates and initializes the required tables when the server starts, using the SQL schema located in `src/db/schema.sql`.
 
 ### Step 4: Configure Environment Variables
 
@@ -254,42 +254,50 @@ PORT=3001
 JWT_SECRET=your_jwt_secret
 ```
 
-Replace `your_postgresql_password` with your PostgreSQL password.
+Replace `your_postgresql_password` with your PostgreSQL password and `your_jwt_secret` with a secret key for JWT authentication.
 
-Replace `your_jwt_secret` with a secret value used for JWT authentication.
+### Step 5: Run the Application
 
-**Important:** The `.env` file contains private configuration information. It should not be uploaded to GitHub.
+Install the dependencies:
 
-### Step 5: Start the Application
+```bash
+npm install
+```
 
-Run the development server using the npm script configured in `package.json`.
+Start the development server:
 
 ```bash
 npm run dev
 ```
 
-If the project is configured to use a build process, the application can be started using the relevant build and start scripts.
-
-When the application starts, it performs the following operations:
+When the application starts, it automatically:
 
 1. Loads the environment variables.
 2. Tests the PostgreSQL database connection.
-3. Initializes the database.
-4. Configures Express middleware.
-5. Registers the API routes.
-6. Starts the server.
+3. Reads the database schema from `src/db/schema.sql`.
+4. Creates and initializes the database tables.
+5. Starts the Express server.
 
-The server will run at:
+Once the initialization is complete, the terminal should display:
+
+```text
+Database connection successful
+Database tables ready
+Server is running on http://localhost:3001
+```
+
+The API will be available at:
 
 ```text
 http://localhost:3001
 ```
 
-The API base URL is:
+API base URL:
 
 ```text
 http://localhost:3001/api
 ```
+
 
 ## 8. API Endpoints
 
