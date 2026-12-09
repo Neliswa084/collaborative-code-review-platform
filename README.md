@@ -359,9 +359,9 @@ Example request body:
 
 ```json
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123",
+  "name": "Neliswa Ngcobo",
+  "email": "neliswa.ngcobo@example.com",
+  "password": "Neliswa123",
   "role": "submitter"
 }
 ```
@@ -380,8 +380,8 @@ Example request body:
 
 ```json
 {
-  "email": "john@example.com",
-  "password": "password123"
+  "email": "neliswa.ngcobo@example.com",
+  "password": "Neliswa123"
 }
 ```
 
